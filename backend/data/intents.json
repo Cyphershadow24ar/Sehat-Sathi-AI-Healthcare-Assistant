@@ -1,0 +1,9 @@
+{
+  "intents": [
+    {"name": "greet", "examples": ["hello", "hi", "namaste", "good morning"]},
+    {"name": "symptom_check", "examples": ["i have fever and cough", "my head hurts", "fever for 2 days"]},
+    {"name": "vaccine_reminder", "examples": ["when is my vaccine due", "vaccine reminder", "vaccination"]},
+    {"name": "outbreak_query", "examples": ["is there dengue in my area", "any outbreak near me", "dengue cases nearby"]},
+    {"name": "goodbye", "examples": ["bye", "thank you", "thanks"]}
+  ]
+}
