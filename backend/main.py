@@ -1,140 +1,114 @@
-"""FastAPI application glue: endpoints for WhatsApp webhook, voice webhook, analytics, health checks, and test endpoints."""
-from dotenv import load_dotenv
-load_dotenv()
+from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from google.genai.types import GenerateContentConfig, HttpOptions
 
-import os
-from fastapi import FastAPI, Request, Body, Query
-from fastapi.responses import PlainTextResponse, JSONResponse, Response
-from starlette.middleware.cors import CORSMiddleware
+# Import your modules
+from src import nlp
+from src import reminders
+# from src import whatsapp_bot
 
-from src.nlp import intent_clf
-from src.twilio_integration import make_voice_twiml_prompt, send_whatsapp
-from src.scheduler import start_scheduler
-from src.voice_input import capture_voice
-from src.whatsapp_bot import send_whatsapp_message
-from src.reminders import start_background_scheduler, send_reminder
+from google import genai
 
-# --------------------- Initialize App ---------------------
-app = FastAPI(title="GramAarogya API")
 
-# Enable CORS for all origins (for testing / development)
+app = FastAPI(title="SehatSathi Backend")
+
+# -----------------------------
+# Allow frontend (CORS)
+# -----------------------------
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:5173"],  # Vite dev server
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
-# --------------------- Startup Event ---------------------
-@app.on_event("startup")
-async def startup_event():
-    """Start schedulers when the app launches."""
-    start_scheduler()
-    start_background_scheduler()
+# -----------------------------
+# Models
+# -----------------------------
+class Message(BaseModel):
+    text: str
 
-# --------------------- Root Endpoint ---------------------
-@app.get("/")
-def root():
-    return {"message": "FastAPI server is running!"}
+class Reminder(BaseModel):
+    user_id: int
+    title: str
+    time: str  # ISO format datetime
+    description: str = ""
 
-# --------------------- WhatsApp Webhook ---------------------
-@app.post("/whatsapp/webhook")
-async def whatsapp_webhook(request: Request):
-    form = await request.form()
-    text = form.get("Body", "")
-    from_number = form.get("From", "")
-    if from_number.startswith("whatsapp:"):
-        from_number = from_number.split(":", 1)[1]
+class WhatsAppMessage(BaseModel):
+    to: str
+    text: str
 
-    intent, conf = intent_clf.predict(text)
-
-    # Basic routing
-    if intent == "symptom_check":
-        reply = "I hear you have symptoms. Do you have fever or cough? Reply yes/no."
-    elif intent == "vaccine_reminder":
-        reply = "Please share your name and date of birth so I can check your schedule."
-    elif intent == "outbreak_query":
-        reply = "Which district or pincode would you like to check?" 
-    else:
-        reply = "Namaste! How can I help you today?"
-
-    # Send reply via Twilio
-    try:
-        send_whatsapp(from_number, reply)
-    except Exception as e:
-        print("send failed", e)
-
-    return PlainTextResponse("")  # Respond 200 to Twilio
-
-# --------------------- Voice Webhook ---------------------
-@app.post("/voice/webhook")
-async def voice_webhook():
-    text = "Namaste. Welcome to GramAarogya. For symptom check press 1. For vaccination reminders press 2."
-    twiml = make_voice_twiml_prompt(text)
-    return Response(content=twiml, media_type="application/xml")
-
-# --------------------- Analytics Endpoint ---------------------
-@app.get("/analytics")
-async def analytics():
-    data = {
-        "symptom_checks": 45,
-        "vaccine_reminders_sent": 12,
-        "outbreak_alerts": 3
-    }
-    return JSONResponse(content=data)
-
-# --------------------- Health Check ---------------------
-@app.get("/health")
-async def health():
-    return {"status": "ok"}
-
-# --------------------- Test Endpoints ---------------------
+# -----------------------------
+# Health Check
+# -----------------------------
 @app.get("/test-endpoint")
-async def test_endpoint(name: str = "Guest"):
-    """
-    Test GET endpoint with query parameter 'name'.
-    Example: /test-endpoint?name=Sweta
-    """
-    return {"message": f"Hello, {name}! Your GET endpoint is working."}
+async def test():
+    return {"message": "Backend is running!"}
 
-@app.post("/test-endpoint-json")
-async def test_endpoint_json(payload: dict = Body(...)):
-    """
-    Test POST endpoint with JSON payload.
-    Example JSON: {"text": "Hello FastAPI"}
-    """
-    text = payload.get("text", "No text provided")
-    return {"message": f"Received your POST data: {text}"}
+# -----------------------------
+# NLP / Chat
+# -----------------------------
+@app.post("/chat")
+async def chat(message: Message):
+    try:
+        client = genai.Client(api_key="AIzaSyCxWPjRszVkZmtvl1DtJhOjOyvo6o33NQg")
 
-# --------------------- Voice Query Endpoint ---------------------
-@app.get("/voice-query")
-def voice_query():
-    """
-    Capture voice input in Hindi (or any other language) and translate to English.
-    """
-    result = capture_voice("hi-IN")  # or dynamically choose language later
-    return {"recognized": result}
+        response = client.models.generate_content(
+            model="gemini-2.5-flash", contents=message.text, 
+             config = GenerateContentConfig(
+                system_instruction = [
+                    "You are a very proffesional and experienced HEalth Instructor and Doctor.",
+                    "Make sure your answers and precise and too the point.",
+                    "if you feel you want to know more about the user, then questions",
+                    "if you infer that the contents are actually answers of what you asked then move forward appropriatlly",
+                    "make sure you follow the instructions properly"
+                ]
+            ),  
+        )  # wrapper in nlp.py
+        return {"response": response}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
-# --------------------- Send WhatsApp Message Endpoint ---------------------
-@app.get("/send-whatsapp")
-@app.post("/send-whatsapp")
-def send_message(
-    to: str = Query(None),
-    body: str = Query(None)
-):
-    if not to or not body:
-        return {"error": "Please provide 'to' and 'body' parameters"}
-    msg_id = send_whatsapp_message(to, body)
-    return {"status": "sent", "id": msg_id}
+# -----------------------------
+# Reminders (⚠ implement add/get in reminders.py if not present)
+# -----------------------------
+@app.post("/reminders")
+async def add_reminder(reminder: Reminder):
+    try:
+        reminders.add_reminder(reminder.dict())
+        return {"status": "Reminder added"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
-# --------------------- Reminder Test Endpoint ---------------------
-@app.get("/test-reminder")
-def test_reminder():
-    """
-    Trigger reminder immediately (for testing).
-    """
-    result = send_reminder()
-    return {"status": "Reminder triggered", "result": result}
+@app.get("/reminders/{user_id}")
+async def get_user_reminders(user_id: int):
+    try:
+        data = reminders.get_reminders_for_user(user_id)
+        return {"reminders": data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
+# -----------------------------
+# Voice Input
 
-# --------------------- End of File ---------------------
+# -----------------------------
+# WhatsApp Integration
+# -----------------------------
+
+# -----------------------------
+# Analytics
+# -----------------------------
+
+# -----------------------------
+# Scheduler
+# -----------------------------
+
+# -----------------------------
+# Run app
+# -----------------------------
+# uvicorn main:app --reload
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="localhost", port=8000, reload=True)
+

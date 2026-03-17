@@ -1,10 +1,12 @@
+import React from 'react';
+
 export default function Header() {
   return (
-    <header className="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center">
-      <h1 className="text-xl font-bold">HealthBot Dashboard</h1>
-      <button className="bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-200">
+    <header className="bg-white shadow px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+      <h2 className="text-xl font-semibold">Dashboard</h2>
+      <button className="px-4 py-2 bg-g-green text-white rounded hover:bg-g-blue transition">
         Logout
       </button>
     </header>
-  )
+  );
 }

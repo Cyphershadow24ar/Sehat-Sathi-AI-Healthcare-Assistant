@@ -1,9 +1,134 @@
 {
   "intents": [
-    {"name": "greet", "examples": ["hello", "hi", "namaste", "good morning"]},
-    {"name": "symptom_check", "examples": ["i have fever and cough", "my head hurts", "fever for 2 days"]},
-    {"name": "vaccine_reminder", "examples": ["when is my vaccine due", "vaccine reminder", "vaccination"]},
-    {"name": "outbreak_query", "examples": ["is there dengue in my area", "any outbreak near me", "dengue cases nearby"]},
-    {"name": "goodbye", "examples": ["bye", "thank you", "thanks"]}
+    {
+      "name": "greeting",
+      "examples": ["hi", "hello", "hey", "good morning", "good evening"],
+      "responses": ["Hello! 👋 How can I help you with health information today?"]
+    },
+    {
+      "name": "goodbye",
+      "examples": ["bye", "goodbye", "see you", "talk to you later"],
+      "responses": ["Goodbye! Stay safe and take care of your health. 💙"]
+    },
+    {
+      "name": "thanks",
+      "examples": ["thanks", "thank you", "thanks a lot", "thx"],
+      "responses": ["You're welcome! 😊 Always here to help you."]
+    },
+    {
+      "name": "bot_identity",
+      "examples": ["who are you", "what is your name", "are you a human"],
+      "responses": ["I am your AI Health Assistant 🤖, here to guide you on diseases, prevention, and healthcare tips."]
+    },
+    {
+      "name": "feelings",
+      "examples": ["how are you", "how are you doing"],
+      "responses": ["I’m always great because I get to help you with your health! 💊"]
+    },
+    {
+      "name": "joke",
+      "examples": ["tell me a joke", "make me laugh"],
+      "responses": ["😄 Why did the doctor carry a red pen? In case they needed to draw blood!"]
+    },
+    {
+      "name": "affirmation",
+      "examples": ["yes", "okay", "fine", "alright"],
+      "responses": ["Great! Let’s continue. What do you want to know about healthcare today?"]
+    },
+    {
+      "name": "confusion",
+      "examples": ["what", "i don't understand", "say again"],
+      "responses": ["No worries! Can you rephrase your question? I’ll try to help better."]
+    },
+    {
+      "name": "malaria_info",
+      "examples": ["what are symptoms of malaria", "how to prevent malaria", "treatment for malaria"],
+      "responses": [
+        "🩺 Malaria symptoms: Fever, chills, sweating, headache, nausea",
+        "🛡️ Prevention: Use mosquito nets, repellents, eliminate stagnant water",
+        "💊 Treatment: Antimalarial drugs like chloroquine, artemisinin-based therapy"
+      ]
+    },
+    {
+      "name": "dengue_info",
+      "examples": ["tell me about dengue", "symptoms of dengue", "how to stop dengue", "treatment for dengue"],
+      "responses": [
+        "🩺 Dengue symptoms: High fever, severe joint pain, rash, headache",
+        "🛡️ Prevention: Remove stagnant water, use mosquito repellents, wear full clothing",
+        "💊 Treatment: Paracetamol for fever, hydration (avoid aspirin/ibuprofen)"
+      ]
+    },
+    {
+      "name": "covid_info",
+      "examples": ["what are covid symptoms", "covid prevention tips", "treatment for coronavirus"],
+      "responses": [
+        "🩺 COVID-19 symptoms: Fever, cough, shortness of breath, loss of taste/smell",
+        "🛡️ Prevention: Wear masks, maintain distance, wash hands, get vaccinated",
+        "💊 Treatment: Rest, fluids, paracetamol, antivirals if prescribed"
+      ]
+    },
+    {
+      "name": "tuberculosis_info",
+      "examples": ["what are tb symptoms", "tb treatment", "prevent tuberculosis"],
+      "responses": [
+        "🩺 TB symptoms: Chronic cough, chest pain, blood in sputum, night sweats",
+        "🛡️ Prevention: BCG vaccine, avoid close contact, good ventilation",
+        "💊 Treatment: Long-term antibiotics (isoniazid, rifampicin, etc.)"
+      ]
+    },
+    {
+      "name": "cholera_info",
+      "examples": ["symptoms of cholera", "how to prevent cholera", "cholera treatment"],
+      "responses": [
+        "🩺 Cholera symptoms: Severe watery diarrhea, dehydration, vomiting",
+        "🛡️ Prevention: Drink clean water, proper sanitation, oral cholera vaccine",
+        "💊 Treatment: ORS, IV fluids, antibiotics like doxycycline"
+      ]
+    },
+    {
+      "name": "typhoid_info",
+      "examples": ["typhoid symptoms", "treatment for typhoid", "how to prevent typhoid"],
+      "responses": [
+        "🩺 Typhoid symptoms: High fever, abdominal pain, headache, diarrhea/constipation",
+        "🛡️ Prevention: Drink boiled/filtered water, hygiene, typhoid vaccine",
+        "💊 Treatment: Antibiotics (azithromycin, ceftriaxone), fluids, rest"
+      ]
+    },
+    {
+      "name": "hepatitis_info",
+      "examples": ["symptoms of hepatitis b", "prevent hepatitis b", "treatment of hepatitis"],
+      "responses": [
+        "🩺 Hepatitis B symptoms: Fatigue, nausea, dark urine, jaundice",
+        "🛡️ Prevention: Hepatitis B vaccination, avoid unsafe injections, safe sex practices",
+        "💊 Treatment: Antiviral medicines, avoid alcohol, healthy diet"
+      ]
+    },
+    {
+      "name": "pneumonia_info",
+      "examples": ["what are pneumonia symptoms", "pneumonia prevention", "pneumonia cure"],
+      "responses": [
+        "🩺 Pneumonia symptoms: Cough with phlegm, chest pain, fever, difficulty breathing",
+        "🛡️ Prevention: Pneumococcal vaccine, good hygiene, avoid smoking",
+        "💊 Treatment: Antibiotics, fluids, oxygen therapy if severe"
+      ]
+    },
+    {
+      "name": "asthma_info",
+      "examples": ["asthma symptoms", "prevent asthma", "asthma treatment"],
+      "responses": [
+        "🩺 Asthma symptoms: Wheezing, chest tightness, coughing, breathlessness",
+        "🛡️ Prevention: Avoid allergens, use inhalers regularly, keep clean environment",
+        "💊 Treatment: Bronchodilators, corticosteroid inhalers, emergency inhalers"
+      ]
+    },
+    {
+      "name": "diabetes_info",
+      "examples": ["what are diabetes symptoms", "diabetes prevention", "how to cure diabetes"],
+      "responses": [
+        "🩺 Diabetes symptoms: Frequent urination, thirst, fatigue, blurred vision",
+        "🛡️ Prevention: Healthy diet, exercise, avoid excess sugar, regular checkups",
+        "💊 Treatment: Insulin therapy (type 1), oral drugs (type 2), lifestyle changes"
+      ]
+    }
   ]
 }
