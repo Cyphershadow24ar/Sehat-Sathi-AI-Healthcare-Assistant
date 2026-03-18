@@ -48,12 +48,14 @@ This project was built to explore how AI and full-stack development can be appli
 ---
 
 ## 📂 Project Structure
+```
 Sehat-Sathi-AI-Healthcare-Assistant/
 │
-├── frontend/ # React frontend
-├── backend/ # Python backend
-└── screenshots/ # UI images
-
+├── frontend/        # React frontend
+├── backend/         # Python backend
+├── screenshots/     # UI images
+└── README.md
+```
 
 ---
 
@@ -63,68 +65,88 @@ Sehat-Sathi-AI-Healthcare-Assistant/
 ```bash
 git clone https://github.com/Cyphershadow24ar/Sehat-Sathi-AI-Healthcare-Assistant.git
 cd Sehat-Sathi-AI-Healthcare-Assistant
+```
 
-Setup Frontend
+### Setup Frontend
+```bash
 cd frontend
 npm install
-Setup Backend
+```
+
+### Setup Backend
+```bash
 cd backend
 pip install -r requirements.txt
-▶️ How to Run
-Run Frontend
+```
+
+---
+
+## ▶️ How to Run
+
+### Run Frontend
+```bash
 cd frontend
 npm run dev
-Run Backend
+```
+
+### Run Backend
+```bash
 cd backend
 python main.py
-📸 UI Preview
-🏠 Home Page
+```
+
+---
+
+## 📸 UI Preview
+
+### 🏠 Home Page
 <img src="./screenshots/home.png" width="100%" />
-⚙️ Features Section
+
+### ⚙️ Features Section
 <img src="./screenshots/features.png" width="100%" />
-💬 Testimonials Section
+
+### 💬 Testimonials Section
 <img src="./screenshots/testimonial.png" width="100%" />
-🧠 Learnings
 
-Built a full-stack application from scratch
+---
 
-Integrated frontend with backend APIs
+## 🧠 Learnings
+- Built a full-stack application from scratch  
+- Integrated frontend with backend APIs  
+- Worked with NLP-based chatbot logic  
+- Implemented real-world features like reminders and voice input  
+- Improved debugging and project structuring skills  
 
-Worked with NLP-based chatbot logic
+---
 
-Implemented real-world features like reminders and voice input
+## 🚧 Future Improvements
+- Add advanced AI models for better diagnosis  
+- Improve multilingual support  
+- Develop mobile application version  
+- Enhance security and data handling  
 
-Improved debugging and project structuring skills
+---
 
-🚧 Future Improvements
-
-Add advanced AI models for better diagnosis
-
-Improve multilingual support
-
-Develop mobile application version
-
-Enhance security and data handling
-
-🤝 Contributing
-
+## 🤝 Contributing
 Contributions are welcome!
 
-Fork the repository
+1. Fork the repository  
+2. Create a new branch  
+3. Make your changes  
+4. Submit a pull request  
 
-Create a new branch
+---
 
-Make your changes
-
-Submit a pull request
-
-📄 License
-
+## 📄 License
 This project is licensed under the MIT License.
 
-👨‍💻 Author
+---
 
-Aniket Raj
-GitHub: https://github.com/Cyphershadow24ar
+## 👨‍💻 Author
+**Aniket Raj**  
+GitHub: https://github.com/Cyphershadow24ar  
+LinkedIn: https://www.linkedin.com/in/aniket-raj-b0ab642a8/
 
-LinkedIn: (https://www.linkedin.com/in/aniket-raj-b0ab642a8/)
+---
+
+## ⭐ If you found this project useful, consider giving it a star!
